@@ -16,12 +16,3 @@ target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/s
 
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 setup_geode_mod(${PROJECT_NAME})
-
-)
-
-add_subdirectory(
-    $ENV{GEODE_SDK}
-    ${CMAKE_CURRENT_BINARY_DIR}/geode
-)
-
-setup_geode_mod(${PROJECT_NAME})
