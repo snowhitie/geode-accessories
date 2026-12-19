@@ -170,4 +170,13 @@ public:
             }
         }
     }
+
+    // Update every part's rotation correction. Each part stores its own Lock Rotation
+    // setting, so the decision is made by AccessoryPartNode::applyDynamicRotation.
+    void applyPlayerRotation(float extraVisualRotation, float parentRotation) {
+        for (CCNode* child : this->getChildrenExt()) {
+            auto part = static_cast<AccessoryPartNode*>(child);
+            part->applyDynamicRotation(extraVisualRotation, parentRotation);
+        }
+    }
 };

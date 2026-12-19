@@ -98,19 +98,10 @@ class $modify(AccessoriesPlayerObject, PlayerObject) {
         while (extraVisualRotation > 180.f) extraVisualRotation -= 360.f;
         while (extraVisualRotation < -180.f) extraVisualRotation += 360.f;
 
-        auto applyRotation = [&](AccessoryContainer* container, bool lock) {
-            if (!container) return;
-            container->setRotation(lock ? -parentRotation : extraVisualRotation);
-        };
-
-        // The containers are rebuilt only when the mode changes, so inspect the currently loaded
-        // part configs here every frame and split the correction per part. A small helper on the
-        // container handles the actual node rotations.
-        auto mgr = AccessoryManager::get();
-        front->applyLockRotation(mgr, mode);
-        back->applyLockRotation(mgr, mode);
-        front->applyPlayerRotation(extraVisualRotation, parentRotation, false);
-        back->applyPlayerRotation(extraVisualRotation, parentRotation, false);
+        // Each part applies its own Lock Rotation setting while following the live player
+        // sprite's rotation (including Dash Orb visual rotation changes).
+        front->applyPlayerRotation(extraVisualRotation, parentRotation);
+        back->applyPlayerRotation(extraVisualRotation, parentRotation);
 
         // Horizontal mirror. Gravity/facing behavior remains unchanged from v1.0.0.
         bool flyingMode = (mode == "ship" || mode == "ufo" || mode == "jetpack" || mode == "robot" || mode == "spider");

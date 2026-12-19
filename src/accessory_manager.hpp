@@ -138,7 +138,8 @@ public:
             error = "Could not create ZIP file.";
             return false;
         }
-        auto zip = zipResult.unwrap();
+        // Zip is move-only in Geode 6.1.0, so move it out of Result instead of copying.
+        auto zip = std::move(zipResult).unwrap();
         auto addResult = zip.addAllFrom(asp::fs::Path(folderIt->fullPath));
         if (!addResult.isOk()) {
             error = "Could not add accessory files to ZIP.";
