@@ -1,15 +1,18 @@
 {
-    "geode": "5.10.1",
+    "geode": "6.1.0",
     "gd": {
-        "win": "2.2081",
-        "android": "2.2081"
+        "win": "2.2091",
+        "android": "2.2091"
     },
-    "version": "v1.0.0",
+    "version": "v1.0.1",
     "id": "snowhitie.accessories",
     "name": "Accessories",
     "developer": "Snowhitie",
-    "description": "Customizable accessories for Geometry Dash icons.",
+    "description": "Customizable Geometry Dash icon accessories with folder import, per-part editing and Lock Rotation.",
     "resources": {
+        "files": [
+            "about.md"
+        ],
         "spritesheets": {}
     }
 }
