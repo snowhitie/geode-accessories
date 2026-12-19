@@ -22,15 +22,15 @@ If you want your own accessory to be added to the library, see the contribution 
 
 ### Install the Accessories mod
 
-Open the `.geode_files` folder in this repository and download the build for your platform:
+Download the combined `accessories.geode` package from the GitHub Actions artifact or attach it to a GitHub Release. It contains builds for all supported platforms:
 
 | Platform | File |
 |---|---|
-| 🪟 Windows 64-bit | `snowhitie.win64.accessories.geode` |
-| 📱 Android 32-bit | `snowhitie.android32.accessories.geode` |
-| 📱 Android 64-bit | `snowhitie.android64.accessories.geode` |
+| 🪟 Windows 64-bit | Included |
+| 📱 Android 32-bit | Included |
+| 📱 Android 64-bit | Included |
 
-Choose the file that matches your device and install it through Geode.
+Install the same `accessories.geode` file through Geode on any of these platforms.
 
 ### Download ready-made accessories
 
@@ -44,7 +44,8 @@ Ready-made accessories are **not stored in this repository**. They are available
 
 - Custom accessories for Cube, Ship, Ball, UFO, Wave, Robot, Spider, Swing, and Jetpack.
 - Windows and Android support.
-- Import accessory folders with the in-game **+ ADD** button.
+- Import accessory **.zip** archives with the in-game **+ ADD** button.
+- Export the selected accessory as a **.zip** archive with the **ZIP** button.
 - Separate accessory folders and parts.
 - Enable/disable folders and parts.
 - X/Y position, scale, and rotation editing.
@@ -60,8 +61,8 @@ Ready-made accessories are **not stored in this repository**. They are available
 
 ## 📋 Requirements
 
-- Geometry Dash **2.2081**
-- Geode **5.10.1**
+- Geometry Dash **2.2091**
+- Geode **6.1.0**
 - Windows 64-bit or Android
 
 ---
@@ -70,22 +71,20 @@ Ready-made accessories are **not stored in this repository**. They are available
 
 ### Windows
 
-1. Install Geode for Geometry Dash 2.2081.
-2. Download `snowhitie.win64.accessories.geode` from the `.geode_files` folder in this repository.
+1. Install Geode for Geometry Dash 2.2091.
+2. Download the combined `accessories.geode` package from the GitHub Actions artifact or GitHub Release.
 3. Install the `.geode` file with Geode.
 4. Start Geometry Dash.
 5. Open the Accessories interface.
 
 ### Android
 
-1. Install Geode for Geometry Dash 2.2081.
-2. Choose the correct Android build:
-   - `snowhitie.android32.accessories.geode` for 32-bit Android.
-   - `snowhitie.android64.accessories.geode` for 64-bit Android.
+1. Install Geode for Geometry Dash 2.2091.
+2. Download the combined `accessories.geode` package. It includes both Android architectures.
 3. Install the `.geode` file with Geode.
 4. Start Geometry Dash.
 5. Open Accessories.
-6. Use **+ ADD** to import an accessory folder.
+6. Use **+ ADD** to import an accessory ZIP archive.
 
 ---
 
@@ -97,7 +96,7 @@ There are two ways to get accessories:
 
 Go to the official **[AccessoriesLibrary](https://github.com/snowhitie/AccessoriesLibrary)** repository.
 
-Download the accessory you want and import it into the Accessories mod.
+Download the accessory ZIP you want and import it into the Accessories mod with **+ ADD**.
 
 ### 2. Create your own accessory
 
@@ -165,11 +164,13 @@ Each part can be enabled and edited separately.
 
 1. Open the Accessories menu.
 2. Press **+ ADD**.
-3. Select the accessory folder.
-4. The mod imports the folder into its accessory library.
+3. Select an accessory **.zip** archive.
+4. The mod extracts it into its accessory library.
 5. Select the imported accessory from the folder list.
 
-The selected folder must contain at least one PNG file.
+The ZIP archive must contain at least one PNG file. It may contain the accessory files directly or one top-level accessory folder.
+
+To export an accessory, select it in the folder list and press **ZIP**. Choose where to save the archive.
 
 ---
 
@@ -180,7 +181,7 @@ The selected folder must contain at least one PNG file.
 3. Select a part.
 4. Enable or disable the part.
 5. Adjust its position, scale, and rotation.
-6. Choose **Front** or **Back**.
+6. Choose **Front** or **Back**, and toggle **Lock Rotation** to keep a part upright on screen.
 7. Use **Reset** when needed.
 
 ### Control Steps
@@ -190,7 +191,7 @@ The selected folder must contain at least one PNG file.
 | X | 1 |
 | Y | 1 |
 | Scale | 0.1 |
-| Rotation | 5° |
+| Rotation | 5° |\n| Lock Rotation | Keeps the part upright while following the player |
 
 ---
 
@@ -288,10 +289,7 @@ This is intentional. Player 2 uses Player 1's placement and swaps the two player
 Accessories/
 ├── .github/
 │   └── workflows/
-├── .geode_files/
-│   ├── snowhitie.win64.accessories.geode
-│   ├── snowhitie.android32.accessories.geode
-│   └── snowhitie.android64.accessories.geode
+│       └── blank.yml  # Builds and combines all platforms
 ├── src/
 │   └── main.cpp
 ├── CMakeLists.txt
@@ -317,11 +315,11 @@ GitHub Actions builds:
 Configuration:
 
 ```text
-Geometry Dash: 2.2081
-Geode SDK:     5.10.1
+Geometry Dash: 2.2091
+Geode SDK:     6.1.0
 ```
 
-The resulting `.geode` files are placed in the `.geode_files` folder for convenient downloading.
+The platform builds are combined into one universal `accessories.geode` package.
 
 ---
 
@@ -371,13 +369,13 @@ If you find a bug, open a GitHub issue and include:
 ## ⚡ Quick Start
 
 ```text
-1. Install Geode 5.10.1 for Geometry Dash 2.2081.
-2. Download the correct Accessories .geode file from .geode_files.
+1. Install Geode 6.1.0 for Geometry Dash 2.2091.
+2. Download the universal `accessories.geode` package from the GitHub Actions artifact or GitHub Release.
 3. Install the mod.
 4. Open Geometry Dash.
 5. Open the Accessories menu.
 6. Download an accessory from the AccessoriesLibrary or create your own.
-7. Press + ADD and select the accessory folder.
+7. Press + ADD and select the accessory ZIP archive.
 8. Select a game mode.
 9. Select a folder and part.
 10. Enable the part.
@@ -385,3 +383,13 @@ If you find a bug, open a GitHub issue and include:
 12. Choose Front or Back.
 13. Play Geometry Dash with your custom accessory.
 ```
+
+
+## Compatibility and builds
+
+- Geometry Dash: **2.2091**
+- Geode: **6.1.0**
+- Universal package: `accessories.geode`
+- Included platforms: Windows 64-bit, Android 32-bit and Android 64-bit.
+
+Windows 32-bit is not included.
